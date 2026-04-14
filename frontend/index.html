@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SCORPIO — Asistente IA de Prevención de Riesgos</title>
+    <meta name="description" content="SCORPIO IA: Asistente inteligente de prevención de riesgos operativos, financieros y cibernéticos con análisis de datos, diálogo multi-turno y aprendizaje continuo." />
+    <link rel="icon" type="image/png" href="/static/scorpio-logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/style.css?v=2" />
+  </head>
+  <body>
+    <div class="app">
+      <!-- ── Sidebar ── -->
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <span class="logo-halo logo-halo--sidebar" aria-hidden="true">
+            <img class="brand-logo" src="/static/scorpio-logo.png" width="44" height="44" alt="SCORPIO" />
+          </span>
+          <div>
+            <div class="brand-name">SCORPIO</div>
+            <div class="brand-tag">IA · Riesgos & Continuidad</div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-new" id="btnNewChat">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          Nueva conversación
+        </button>
+
+        <!-- Tabs de sidebar -->
+        <div class="sidebar-tabs">
+          <button class="sidebar-tab active" data-tab="conversations">💬 Chats</button>
+          <button class="sidebar-tab" data-tab="datasets">📊 Datos</button>
+          <button class="sidebar-tab" data-tab="tools">🛠️ Herram.</button>
+        </div>
+
+        <!-- Panel: Conversaciones -->
+        <div class="sidebar-panel active" id="panelConversations">
+          <div class="sidebar-section">Conversaciones recientes</div>
+          <ul class="conv-list" id="convList">
+            <li class="conv-empty">Sin conversaciones aún</li>
+          </ul>
+        </div>
+
+        <!-- Panel: Datasets -->
+        <div class="sidebar-panel" id="panelDatasets">
+          <div class="sidebar-section">Datasets subidos</div>
+          <ul class="conv-list" id="datasetList">
+            <li class="conv-empty">Sin datasets aún</li>
+          </ul>
+        </div>
+
+        <!-- Panel: Herramientas -->
+        <div class="sidebar-panel" id="panelTools">
+          <div class="sidebar-section">Accesos rápidos</div>
+          <div class="tools-grid">
+            <button class="tool-btn" data-drill>
+              <span class="tool-icon">🎯</span>
+              <span>Simulacro express</span>
+            </button>
+            <button class="tool-btn" id="btnUploadTrigger">
+              <span class="tool-icon">📄</span>
+              <span>Subir archivo</span>
+            </button>
+            <button class="tool-btn" id="btnViewPatterns">
+              <span class="tool-icon">🛡️</span>
+              <span>Ver patrones</span>
+            </button>
+            <button class="tool-btn" id="btnViewStats">
+              <span class="tool-icon">📈</span>
+              <span>Estadísticas</span>
+            </button>
+            <button class="tool-btn" id="btnDeepAudit">
+              <span class="tool-icon">👁️</span>
+              <span>Auditoría Zero-Day</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="stats-row">
+            <span class="pill" id="llmPill">Base + memoria</span>
+            <span class="pill pill--subtle" id="memoryPill" title="Recuerdos en memoria">🧠 0</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ── Main ── -->
+      <main class="main">
+        <header class="topbar">
+          <div class="topbar-row">
+            <button class="btn-hamburger" id="btnHamburger" aria-label="Menú">
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </button>
+            <span class="logo-halo logo-halo--topbar" aria-hidden="true">
+              <img class="topbar-logo" src="/static/scorpio-logo.png" width="36" height="36" alt="" />
+            </span>
+            <div class="topbar-text">
+              <h1 class="topbar-title">Asistente de prevención de riesgos</h1>
+              <p class="topbar-sub">Fraude · Ciberseguridad · Almacenes · Continuidad operativa</p>
+            </div>
+            <button type="button" class="btn-drill btn-drill--compact" data-drill>🎯 Simulacro</button>
+          </div>
+        </header>
+
+        <div class="chat-scroll" id="chatScroll">
+          <!-- Welcome -->
+          <div class="welcome" id="welcome">
+            <span class="logo-halo logo-halo--hero" aria-hidden="true">
+              <img class="welcome-logo" src="/static/scorpio-logo.png" width="72" height="72" alt="" />
+            </span>
+            <h2 class="welcome-title">¿Qué quieres anticipar hoy?</h2>
+            <p class="welcome-text">
+              SCORPIO cruza tu consulta con patrones de riesgo, aprende de sus errores, mantiene contexto entre mensajes
+              y puede analizar archivos de datos automáticamente. Escribe tu pregunta o sube un archivo.
+            </p>
+            <div class="welcome-features">
+              <div class="feature-card">
+                <span class="feature-icon">🛡️</span>
+                <span class="feature-label">Análisis de riesgos</span>
+                <span class="feature-desc">Fraude, almacén, ciber, continuidad</span>
+              </div>
+              <div class="feature-card">
+                <span class="feature-icon">📊</span>
+                <span class="feature-label">Análisis de datos</span>
+                <span class="feature-desc">Sube CSV, Excel o JSON</span>
+              </div>
+              <div class="feature-card">
+                <span class="feature-icon">🧠</span>
+                <span class="feature-label">Aprendizaje</span>
+                <span class="feature-desc">Mejora con tus correcciones</span>
+              </div>
+              <div class="feature-card">
+                <span class="feature-icon">🎯</span>
+                <span class="feature-label">Simulacros</span>
+                <span class="feature-desc">Escenarios de crisis</span>
+              </div>
+            </div>
+            <div class="chips" id="chips"></div>
+          </div>
+
+          <!-- Messages -->
+          <div class="messages" id="messages" hidden></div>
+        </div>
+
+        <!-- Scroll Bottom Button -->
+        <button type="button" id="btnScrollBottom" class="btn-scroll-bottom" aria-label="Bajar al último mensaje" hidden>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M19 9l-7 7-7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+
+        <!-- Composer -->
+        <footer class="composer">
+          <div class="composer-inner">
+            <label class="btn-attach" id="btnAttach" title="Subir archivo CSV/Excel/JSON para análisis">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M10 3v10M6 7l4-4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M3 13v2a2 2 0 002 2h10a2 2 0 002-2v-2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <input type="file" id="fileInput" accept=".csv,.xlsx,.xls,.json,.tsv,.txt,.sql" hidden />
+            </label>
+            <textarea
+              id="input"
+              rows="1"
+              placeholder="Describe el escenario de riesgo o pregunta sobre tus datos…"
+              maxlength="8000"
+            ></textarea>
+            <button type="button" class="btn-send" id="btnSend" aria-label="Enviar">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                <path d="M2 9l14-7-7 14V9H2z" fill="currentColor"/>
+              </svg>
+            </button>
+          </div>
+          <p class="composer-hint">SCORPIO puede cometer errores. Valida con legal, auditoría y TI antes de actuar.</p>
+        </footer>
+      </main>
+    </div>
+
+    <!-- ── Drill Overlay ── -->
+    <div class="drill-overlay" id="drillOverlay" hidden>
+      <div class="drill-panel" role="dialog" aria-modal="true" aria-labelledby="drillTitle">
+        <button type="button" class="drill-close" id="drillClose" aria-label="Cerrar">×</button>
+        <p class="drill-kicker">Simulacro express</p>
+        <h2 id="drillTitle" class="drill-title"></h2>
+        <p class="drill-meta" id="drillMeta"></p>
+        <section class="drill-block">
+          <h3 class="drill-h">Contexto</h3>
+          <p class="drill-p" id="drillSetup"></p>
+        </section>
+        <section class="drill-block">
+          <h3 class="drill-h">Inyectes (para el facilitador)</h3>
+          <ul class="drill-list" id="drillInjects"></ul>
+        </section>
+        <section class="drill-block">
+          <h3 class="drill-h">Debrief</h3>
+          <ul class="drill-list" id="drillDebrief"></ul>
+        </section>
+        <section class="drill-block drill-block--accent">
+          <h3 class="drill-h">Recordatorio preventivo</h3>
+          <p class="drill-p" id="drillPrev"></p>
+        </section>
+      </div>
+    </div>
+
+    <!-- ── Dataset Analysis Overlay ── -->
+    <div class="drill-overlay" id="datasetOverlay" hidden>
+      <div class="drill-panel drill-panel--wide" role="dialog" aria-modal="true">
+        <button type="button" class="drill-close" id="datasetOverlayClose" aria-label="Cerrar">×</button>
+        <p class="drill-kicker">Análisis de datos</p>
+        <h2 class="drill-title" id="datasetTitle">Analizando...</h2>
+        <div id="datasetContent"></div>
+      </div>
+    </div>
+
+    <!-- ── Stats Overlay ── -->
+    <div class="drill-overlay" id="statsOverlay" hidden>
+      <div class="drill-panel" role="dialog" aria-modal="true">
+        <button type="button" class="drill-close" id="statsOverlayClose" aria-label="Cerrar">×</button>
+        <p class="drill-kicker">Estadísticas del sistema</p>
+        <h2 class="drill-title">Dashboard SCORPIO</h2>
+        <div id="statsContent"></div>
+      </div>
+    </div>
+
+    <!-- ── Patterns Overlay ── -->
+    <div class="drill-overlay" id="patternsOverlay" hidden>
+      <div class="drill-panel drill-panel--wide" role="dialog" aria-modal="true">
+        <button type="button" class="drill-close" id="patternsOverlayClose" aria-label="Cerrar">×</button>
+        <p class="drill-kicker">Base de conocimiento</p>
+        <h2 class="drill-title">Patrones de riesgo indexados</h2>
+        <div id="patternsContent"></div>
+      </div>
+    </div>
+
+    <!-- ── Deep Audit Overlay ── -->
+    <div class="drill-overlay" id="auditOverlay" hidden>
+      <div class="drill-panel drill-panel--wide" role="dialog" aria-modal="true">
+        <button type="button" class="drill-close" id="auditOverlayClose" aria-label="Cerrar">×</button>
+        <p class="drill-kicker">Enterprise Feature</p>
+        <h2 class="drill-title">Auditoría Predictiva Zero-Day</h2>
+        <div id="auditContent"></div>
+      </div>
+    </div>
+
+    <script src="/static/app.js?v=2"></script>
+  </body>
+</html>

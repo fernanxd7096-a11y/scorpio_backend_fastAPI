@@ -1,0 +1,17 @@
+# Entorno virtual (Cada uno debe tener el suyo)
+venv/
+env/
+
+# Python (Traducciones de la PVM)
+__pycache__/
+*.pyc
+
+# Editor (Indexadores y configuración personal)
+.vs/
+.vscode/
+*.sln
+*.sqlite
+data/
+
+# Datos sensibles (Contraseñas o llaves)
+.env
